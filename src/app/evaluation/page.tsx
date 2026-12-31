@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import {
+  Award,
   CalendarDays,
   CheckCircle2,
   Clock,
@@ -9,6 +10,9 @@ import {
   FileCheck2,
   FileSpreadsheet,
   FolderCheck,
+  FolderOpen,
+  PlayCircle,
+  ShieldCheck,
   TrendingUp,
 } from "lucide-react";
 import { portfolioData, type EvaluationDoc } from "@/data/portfolioData";
@@ -74,7 +78,7 @@ function DocCard({ doc }: { doc: EvaluationDoc }) {
 }
 
 export default function EvaluationPage() {
-  const { evaluations, profile } = portfolioData;
+  const { evaluations, dpaSubmissionK2, profile } = portfolioData;
   const defaultYear =
     evaluations.find((ev) => ev.year === "2570")?.year ?? evaluations[0].year;
   const [selectedYear, setSelectedYear] = useState(defaultYear);
@@ -278,6 +282,127 @@ export default function EvaluationPage() {
           </div>
         );
       })}
+
+      {/* DPA K2 Historical Submission Database */}
+      <section
+        id="dpa-k2-archive"
+        aria-labelledby="dpa-k2-heading"
+        className="mt-16 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+      >
+        <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 lg:flex-row lg:items-start lg:justify-between">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+              <Award className="h-3.5 w-3.5" aria-hidden="true" />
+              ฐานข้อมูลยื่นวิทยฐานะ คศ. 2 · {dpaSubmissionK2.submittedDate}
+            </div>
+            <h2
+              id="dpa-k2-heading"
+              className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            >
+              {dpaSubmissionK2.title}
+            </h2>
+            <p className="mt-1.5 text-sm font-semibold text-sky-800">
+              {dpaSubmissionK2.rankRequested}
+            </p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-700">
+              {dpaSubmissionK2.subjectName} ({dpaSubmissionK2.subjectCode}) ·{" "}
+              {dpaSubmissionK2.grade} · {dpaSubmissionK2.unitName} ·{" "}
+              {dpaSubmissionK2.lessonTitle}
+            </p>
+          </div>
+          <a
+            href={dpaSubmissionK2.folderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-sky-700"
+          >
+            <FolderOpen className="h-4 w-4" aria-hidden="true" />
+            เปิดโฟลเดอร์ DPA บน Drive
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        {/* Quantitative T-score Summary */}
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p className="text-xs font-bold text-slate-600">ก่อนเรียน (Average T-score)</p>
+            <p className="mt-1 text-3xl font-bold text-slate-900">
+              {dpaSubmissionK2.outcomeSummary.preTScore}
+            </p>
+          </div>
+          <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
+            <p className="text-xs font-bold text-sky-800">หลังเรียน (Average T-score)</p>
+            <p className="mt-1 text-3xl font-bold text-sky-900">
+              {dpaSubmissionK2.outcomeSummary.postTScore}
+            </p>
+          </div>
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+            <p className="text-xs font-bold text-emerald-800">คะแนนทีเฉลี่ยเพิ่มขึ้น</p>
+            <p className="mt-1 text-3xl font-bold text-emerald-900">
+              {dpaSubmissionK2.outcomeSummary.diffTScore}
+            </p>
+          </div>
+          <div className="rounded-xl border border-emerald-300 bg-emerald-700 p-4 text-white">
+            <p className="text-xs font-bold text-emerald-100">ร้อยละการพัฒนาเพิ่มขึ้น</p>
+            <p className="mt-1 text-3xl font-bold">
+              {dpaSubmissionK2.outcomeSummary.percentGain}
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-3 flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs text-slate-700">
+          <ShieldCheck
+            className="mt-0.5 h-4 w-4 shrink-0 text-sky-700"
+            aria-hidden="true"
+          />
+          <span>
+            {dpaSubmissionK2.outcomeSummary.note} · สงวนการเผยแพร่สำเนาบัตรประชาชน,
+            ใบประกอบวิชาชีพ และ ก.พ. 7 บนหน้าเว็บไซต์สาธารณะ
+          </span>
+        </p>
+
+        {/* Artifact Cards */}
+        <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {dpaSubmissionK2.artifacts.map((art) => {
+            const isVideo = art.category === "คลิปวิดีโอ";
+            return (
+              <article
+                key={art.id}
+                className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-sky-300 hover:shadow-md"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1 text-xs font-bold text-white">
+                    {isVideo && (
+                      <PlayCircle className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
+                    )}
+                    {art.code}
+                  </span>
+                  <span className="text-xs font-bold text-sky-800">
+                    {art.category}
+                  </span>
+                </div>
+                <h3 className="mt-3.5 text-base font-bold leading-snug text-slate-900">
+                  {art.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-700">
+                  {art.description}
+                </p>
+                <div className="mt-4 border-t border-slate-100 pt-3.5">
+                  <a
+                    href={art.driveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-sky-700 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-slate-900"
+                  >
+                    {isVideo ? "เปิดรับชมบน Google Drive" : "เปิดเอกสารบน Google Drive"}
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }

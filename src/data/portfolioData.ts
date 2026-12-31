@@ -16,7 +16,48 @@ export interface EducationItem {
   degree: string;
   major: string;
   institution: string;
+  gpax?: string;
+  thesis?: string;
   honors?: string;
+}
+
+export interface EvaluationHonorItem {
+  round: string;
+  period: string;
+  announcedDate: string;
+  rating: string;
+  driveUrl?: string;
+}
+
+export interface DpaArtifactItem {
+  id: string;
+  code: string;
+  title: string;
+  category: "แผนการสอน" | "รายงานผลลัพธ์" | "คลิปวิดีโอ" | "เอกสารอ้างอิง";
+  description: string;
+  driveUrl: string;
+}
+
+export interface DpaSubmissionArchive {
+  title: string;
+  rankRequested: string;
+  submittedDate: string;
+  subjectCode: string;
+  subjectName: string;
+  grade: string;
+  unitName: string;
+  lessonTitle: string;
+  method: string;
+  taughtDate: string;
+  folderUrl: string;
+  outcomeSummary: {
+    preTScore: string;
+    postTScore: string;
+    diffTScore: string;
+    percentGain: string;
+    note: string;
+  };
+  artifacts: DpaArtifactItem[];
 }
 
 export interface CourseItem {
@@ -148,8 +189,8 @@ export const portfolioData = {
       },
     ],
     contact: {
-      email: "satayu.n@example.ac.th",
-      phone: "042-XXX-XXX (ต่อกลุ่มสาระวิทยาศาสตร์ฯ)",
+      email: "ohnsatayu@gmail.com",
+      phone: "ติดต่อผ่านโรงเรียน / อีเมล (สงวนเบอร์ส่วนตัวตาม PDPA)",
       office: "ห้องพักครูกลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี อาคารปฏิบัติการเคมี",
       address:
         "โรงเรียนเฉลิมพระเกียรติพระบาทสมเด็จพระเจ้าอยู่หัวภูมิพลอดุลยเดชฯ ทรงครองสิริราชสมบัติครบ ๕๐ ปี จังหวัดสกลนคร",
@@ -197,31 +238,158 @@ export const portfolioData = {
 
   educationTimeline: [
     {
-      period: "ปัจจุบัน",
+      period: "24 ธ.ค. 2567 – ปัจจุบัน",
       degree: "ข้าราชการครู ตำแหน่งครู (วิทยฐานะครูชำนาญการ คศ. 2)",
       major: "กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี (สาขาวิชาเคมี)",
       institution:
         "โรงเรียนเฉลิมพระเกียรติพระบาทสมเด็จพระเจ้าอยู่หัวภูมิพลอดุลยเดชฯ ทรงครองสิริราชสมบัติครบ ๕๐ ปี จังหวัดสกลนคร (ฉ.ภ.สกลนคร)",
       honors:
-        "ครูผู้สอนรายวิชาเคมี ระดับมัธยมศึกษาตอนปลาย และกรรมการ/ผู้ร่วมขับเคลื่อนโครงการห้องเรียนพิเศษวิทยาศาสตร์ คณิตศาสตร์ เทคโนโลยี และสิ่งแวดล้อม (SMTE)",
+        "ยื่นคำขอมีวิทยฐานะครูชำนาญการ (คศ. 2) ผ่านระบบ DPA วันที่ 24 ธ.ค. 2567 (ใช้วุฒิปริญญาโทลดระยะเวลา 3 ปี พร้อมผลประเมินดีเด่น 4 รอบติดต่อกัน)",
     },
     {
-      period: "ระดับปริญญาโท",
-      degree: "ระดับบัณฑิตศึกษา สาขาวิชาวิทยาศาสตร์ศึกษา",
-      major: "วิทยาศาสตร์ศึกษา (Science Education)",
-      institution: "บัณฑิตวิทยาลัย (โปรดระบุชื่อสถาบันและปีที่สำเร็จการศึกษาเพิ่มเติม)",
+      period: "16 ธ.ค. 2562",
+      degree: "บรรจุเข้ารับราชการครู (สังกัด สพม.สกลนคร)",
+      major: "ครูผู้สอนรายวิชาเคมี ระดับมัธยมศึกษาตอนปลาย",
+      institution:
+        "โรงเรียนเฉลิมพระเกียรติพระบาทสมเด็จพระเจ้าอยู่หัวภูมิพลอดุลยเดชฯ ทรงครองสิริราชสมบัติครบ ๕๐ ปี จังหวัดสกลนคร",
       honors:
-        "งานวิจัย: การพัฒนาการเชื่อมโยงระดับแนวคิดของนักเรียนชั้นมัธยมศึกษาปีที่ 5 เรื่อง ของแข็ง ของเหลว และแก๊ส ด้วยการจัดการเรียนรู้โดยใช้บริบทเป็นฐาน (นำเสนอในเวที ASERA)",
+        "กรรมการและผู้ร่วมขับเคลื่อนโครงการห้องเรียนพิเศษวิทยาศาสตร์ คณิตศาสตร์ เทคโนโลยี และสิ่งแวดล้อม (SMTE)",
     },
     {
-      period: "ระดับปริญญาตรี (พ.ศ. 2558)",
-      degree: "ภาควิชาเคมี คณะวิทยาศาสตร์",
-      major: "สาขาวิชาเคมี",
-      institution: "จุฬาลงกรณ์มหาวิทยาลัย",
-      honors:
-        "โครงงาน/งานวิจัย: การตรวจหาปริมาณกลูโคสในปัสสาวะด้วยแถบกระดาษทดสอบเปลี่ยนสี (ร่วมกับ วศิษฐ์พล สินธุผล, พ.ศ. 2558)",
+      period: "31 ก.ค. 2560 – 31 ก.ค. 2562",
+      degree: "ศึกษาศาสตรมหาบัณฑิต (ศษ.ม.) — M.Ed. (Science Education)",
+      major: "สาขาวิชาวิทยาศาสตร์ศึกษา (บัณฑิตวิทยาลัย)",
+      institution: "มหาวิทยาลัยเกษตรศาสตร์ (Kasetsart University)",
+      gpax: "GPAX 3.92 (45 หน่วยกิต)",
+      thesis:
+        "The Development of Cross Level Conceptions of Solids, Liquids, and Gases of 11th Grade Students Using Context-Based Learning (การพัฒนาการเชื่อมโยงระดับแนวคิดของนักเรียนชั้นมัธยมศึกษาปีที่ 5 เรื่อง ของแข็ง ของเหลว และแก๊ส ด้วยการจัดการเรียนรู้โดยใช้บริบทเป็นฐาน)",
+    },
+    {
+      period: "23 พ.ค. 2555 – 20 มิ.ย. 2559",
+      degree: "วิทยาศาสตรบัณฑิต (วท.บ.) — B.Sc. (Chemistry)",
+      major: "ภาควิชาเคมี คณะวิทยาศาสตร์",
+      institution: "จุฬาลงกรณ์มหาวิทยาลัย (Chulalongkorn University)",
+      gpax: "GPAX 2.86 (148 หน่วยกิต)",
+      thesis:
+        "Senior Project: การตรวจหาปริมาณกลูโคสในปัสสาวะด้วยแถบกระดาษทดสอบเปลี่ยนสี (ร่วมกับ วศิษฐ์พล สินธุผล · ผลการประเมินระดับ A)",
+    },
+    {
+      period: "สำเร็จการศึกษา 31 มี.ค. 2554",
+      degree: "มัธยมศึกษาตอนปลาย (ม.6)",
+      major: "แผนการเรียนวิทยาศาสตร์–คณิตศาสตร์",
+      institution: "จังหวัดสกลนคร",
     },
   ] satisfies EducationItem[],
+
+  evaluationHonors: [
+    {
+      round: "รอบที่ 2/2567",
+      period: "1 เม.ย. 2567 – 30 ก.ย. 2567",
+      announcedDate: "ประกาศ 9 ต.ค. 2567",
+      rating: "ระดับดีเด่น",
+      driveUrl: "https://drive.google.com/file/d/1FwD1sVH618Oeknbgu2_yTWschxNbgaEz/view",
+    },
+    {
+      round: "รอบที่ 1/2567",
+      period: "1 ต.ค. 2566 – 31 มี.ค. 2567",
+      announcedDate: "ประกาศ 11 เม.ย. 2567",
+      rating: "ระดับดีเด่น",
+      driveUrl: "https://drive.google.com/file/d/1FwD1sVH618Oeknbgu2_yTWschxNbgaEz/view",
+    },
+    {
+      round: "รอบที่ 2/2566",
+      period: "1 เม.ย. 2566 – 30 ก.ย. 2566",
+      announcedDate: "ประกาศ 16 ต.ค. 2566",
+      rating: "ระดับดีเด่น",
+      driveUrl: "https://drive.google.com/file/d/1FwD1sVH618Oeknbgu2_yTWschxNbgaEz/view",
+    },
+    {
+      round: "รอบที่ 1/2566",
+      period: "1 ต.ค. 2565 – 31 มี.ค. 2566",
+      announcedDate: "ประกาศ 12 เม.ย. 2566",
+      rating: "ระดับดีเด่น",
+      driveUrl: "https://drive.google.com/file/d/1FwD1sVH618Oeknbgu2_yTWschxNbgaEz/view",
+    },
+  ] satisfies EvaluationHonorItem[],
+
+  dpaSubmissionK2: {
+    title: "ฐานข้อมูลผลงานยื่นขอมีวิทยฐานะครูชำนาญการ (คศ. 2) ระบบ DPA",
+    rankRequested: "ครูชำนาญการ (คศ. 2) — เกณฑ์ลดเวลาด้วยวุฒิ ป.โท 3 ปี",
+    submittedDate: "24 ธันวาคม 2567",
+    subjectCode: "ว32223",
+    subjectName: "เคมี 3",
+    grade: "มัธยมศึกษาปีที่ 5 (ภาคเรียนที่ 1 ปีการศึกษา 2567)",
+    unitName: "หน่วยการเรียนรู้ที่ 2 อัตราการเกิดปฏิกิริยาเคมี",
+    lessonTitle: "แผนการจัดการเรียนรู้ที่ 5 เรื่อง ความเข้มข้นของสารกับอัตราการเกิดปฏิกิริยาเคมี",
+    method: "การจัดการเรียนรู้แบบสืบเสาะหาความรู้ 5 ขั้น (5Es) ปฏิบัติการทดลอง CaCO₃ กับ HCl",
+    taughtDate: "11 กันยายน 2567 (เวลา 1 คาบ 50 นาที)",
+    folderUrl: "https://drive.google.com/drive/folders/1-peyTcww_9wKlsES6hfD6aOv0FUR87gC",
+    outcomeSummary: {
+      preTScore: "43.21",
+      postTScore: "56.79",
+      diffTScore: "+13.58",
+      percentGain: "+31.42%",
+      note: "คะแนนเฉลี่ย T-score (Average T-score) เปรียบเทียบก่อนเรียน–หลังเรียน รายวิชาเคมี 3 (ว32223) ไม่แสดงรายชื่อนักเรียนเพื่อคุ้มครองข้อมูลส่วนบุคคลตาม PDPA",
+    },
+    artifacts: [
+      {
+        id: "dpa-01",
+        code: "แผนฯ 5",
+        title: "แผนการจัดการเรียนรู้ เรื่อง ความเข้มข้นของสารกับอัตราการเกิดปฏิกิริยาเคมี",
+        category: "แผนการสอน",
+        description: "ฉบับยื่นระบบ DPA (PDF) จัดการเรียนรู้แบบ 5Es Inquiry-Based Learning เวลา 50 นาที",
+        driveUrl: "https://drive.google.com/file/d/13aJP11Pcd7SCQCGhApDTeIII97oe_xVp/view",
+      },
+      {
+        id: "dpa-02",
+        code: "ผลลัพธ์ 1",
+        title: "รายงานผลลัพธ์การเรียนรู้ของผู้เรียน (ไฟล์ 1)",
+        category: "รายงานผลลัพธ์",
+        description: "รายละเอียดกระบวนการสอน 5Es และการเปรียบเทียบคะแนนเฉลี่ย T-score ก่อน–หลังเรียน (+31.42%)",
+        driveUrl: "https://drive.google.com/file/d/1_0gc0X98Ratuti_G4o8kSctwxIxZhxHa/view",
+      },
+      {
+        id: "dpa-03",
+        code: "ผลลัพธ์ 2",
+        title: "รายงานผลลัพธ์การเรียนรู้: ผลงานนักเรียนและแบบฝึกหัด (ไฟล์ 2)",
+        category: "รายงานผลลัพธ์",
+        description: "รวมตัวอย่างแบบฝึกหัดและหลักฐานการเรียนรู้ของผู้เรียนที่สะท้อนผลการพัฒนา",
+        driveUrl: "https://drive.google.com/file/d/1Cw0gHT-QZerDA-YA-VT858x-YvJYh0q9/view",
+      },
+      {
+        id: "dpa-04",
+        code: "ผลลัพธ์ 3",
+        title: "รายงานผลลัพธ์การเรียนรู้: ผลงานนักเรียนและภาพกิจกรรม (ไฟล์ 3)",
+        category: "รายงานผลลัพธ์",
+        description: "ประมวลภาพบรรยากาศการทดลองจริง การนำเสนอกลุ่ม และชิ้นงานนักเรียน",
+        driveUrl: "https://drive.google.com/file/d/1BoIlXf9NZG8jj_U004dRWP5HWQyc4dWZ/view",
+      },
+      {
+        id: "dpa-05",
+        code: "คลิป 50 นาที",
+        title: "วีดิทัศน์บันทึกการสอน 50 นาที (PA 2567 — 5Es)",
+        category: "คลิปวิดีโอ",
+        description: "คลิปการสอนจริงในชั้นเรียนและห้องปฏิบัติการเคมี ม.5 เพื่อประกอบการประเมินด้านที่ 1",
+        driveUrl: "https://drive.google.com/file/d/1zWn4GCHs8vIwVuzIa9g99cQxKycw6wro/view",
+      },
+      {
+        id: "dpa-06",
+        code: "แรงบันดาลใจ",
+        title: "วีดิทัศน์แสดงสภาพปัญหา ที่มา และแรงบันดาลใจ (DPA)",
+        category: "คลิปวิดีโอ",
+        description: "คลิปนำเสนอสภาพปัญหา แนวคิดการแก้ปัญหา และผลลัพธ์ที่คาดหวัง (บันทึก 24 ธ.ค. 2567)",
+        driveUrl: "https://drive.google.com/file/d/1qdtnhWGZBE7l07lmBLgDt15NfOiAnoAm/view",
+      },
+      {
+        id: "dpa-07",
+        code: "ประกาศฯ",
+        title: "ประกาศโรงเรียน: ผลประเมินการปฏิบัติงานระดับดีเด่น 4 รอบล่าสุด",
+        category: "เอกสารอ้างอิง",
+        description: "หลักฐานประกอบเกณฑ์ลดระยะเวลาด้วยวุฒิปริญญาโท (รอบ 1/2566 – รอบ 2/2567)",
+        driveUrl: "https://drive.google.com/file/d/1FwD1sVH618Oeknbgu2_yTWschxNbgaEz/view",
+      },
+    ],
+  } satisfies DpaSubmissionArchive,
 
   coursesTaught: [
     {

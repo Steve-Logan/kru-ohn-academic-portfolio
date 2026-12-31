@@ -1,6 +1,10 @@
+import Link from "next/link";
 import {
+  Award,
   BookOpen,
   Building2,
+  ExternalLink,
+  FileCheck2,
   Github,
   GraduationCap,
   Mail,
@@ -14,7 +18,13 @@ import { SafeImage } from "@/components/SafeImage";
 import { SectionHeader } from "@/components/SectionHeader";
 
 export default function ProfilePage() {
-  const { profile, educationTimeline, coursesTaught } = portfolioData;
+  const {
+    profile,
+    educationTimeline,
+    evaluationHonors,
+    dpaSubmissionK2,
+    coursesTaught,
+  } = portfolioData;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -86,7 +96,7 @@ export default function ProfilePage() {
         <SectionHeader
           eyebrow="Education & Career"
           title="ประวัติการศึกษาและการรับราชการ"
-          description="สามารถปรับแก้ข้อมูลสถาบัน ปีการศึกษา และประวัติเพิ่มเติมได้ในไฟล์ src/data/portfolioData.ts"
+          description="ข้อมูลอ้างอิงจากเอกสารทางการศึกษาและประวัติการรับราชการ (ไม่แสดงข้อมูลส่วนบุคคลอ่อนไหวตาม PDPA)"
         />
 
         <ol className="mt-8 space-y-6 border-l-2 border-slate-300 pl-6 sm:pl-8">
@@ -102,6 +112,11 @@ export default function ProfilePage() {
                     <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
                     {item.period}
                   </span>
+                  {item.gpax && (
+                    <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-xs font-bold text-emerald-800">
+                      {item.gpax}
+                    </span>
+                  )}
                 </div>
                 <h3 className="mt-3 text-lg font-bold text-slate-900">
                   {item.degree}
@@ -116,6 +131,20 @@ export default function ProfilePage() {
                   />
                   <span>{item.institution}</span>
                 </p>
+                {item.thesis && (
+                  <p className="mt-3 flex items-start gap-2 rounded-lg border border-sky-100 bg-sky-50/70 px-3.5 py-2.5 text-xs leading-relaxed font-medium text-slate-800">
+                    <BookOpen
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-700"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <strong className="font-bold text-sky-900">
+                        วิทยานิพนธ์ / โครงงานวิจัย:{" "}
+                      </strong>
+                      {item.thesis}
+                    </span>
+                  </p>
+                )}
                 {item.honors && (
                   <p className="mt-2.5 flex items-start gap-2 rounded-lg bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200">
                     <Target
@@ -129,6 +158,76 @@ export default function ProfilePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* Evaluation Honors (4 consecutive outstanding rounds) */}
+      <section className="mt-14">
+        <SectionHeader
+          eyebrow="Performance Honors"
+          title="ผลการประเมินการปฏิบัติงาน “ระดับดีเด่น” 4 รอบติดต่อกัน"
+          description="อ้างอิงประกาศโรงเรียนเฉลิมพระเกียรติพระบาทสมเด็จพระเจ้าอยู่หัวภูมิพลอดุลยเดชฯ ทรงครองสิริราชสมบัติครบ ๕๐ ปี จังหวัดสกลนคร"
+        />
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {evaluationHonors.map((honor) => (
+            <div
+              key={honor.round}
+              className="flex flex-col rounded-xl border border-amber-200 bg-amber-50/50 p-5 shadow-xs transition-all hover:border-amber-300 hover:shadow-md"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-xs font-bold text-amber-900">
+                  <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                  {honor.rating}
+                </span>
+              </div>
+              <h3 className="mt-3 text-base font-bold text-slate-900">
+                {honor.round}
+              </h3>
+              <p className="mt-1 text-xs font-medium text-slate-700">
+                {honor.period}
+              </p>
+              <p className="mt-0.5 flex-1 text-xs text-slate-600">
+                {honor.announcedDate}
+              </p>
+              {honor.driveUrl && (
+                <a
+                  href={honor.driveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-sky-800 hover:text-sky-950 hover:underline underline-offset-4"
+                >
+                  ดูประกาศโรงเรียน
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Link to DPA K2 Archive */}
+        <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-slate-900 p-6 text-white sm:flex-row sm:items-center">
+          <div>
+            <p className="text-xs font-bold tracking-wider text-sky-300 uppercase">
+              DPA Archive · คศ. 2
+            </p>
+            <h3 className="mt-1 text-lg font-bold">
+              {dpaSubmissionK2.title} ({dpaSubmissionK2.submittedDate})
+            </h3>
+            <p className="mt-1 text-sm text-slate-200">
+              {dpaSubmissionK2.subjectName} ({dpaSubmissionK2.subjectCode}) · ผลคะแนน T-score เฉลี่ยเพิ่มขึ้น{" "}
+              <strong className="text-emerald-300">
+                {dpaSubmissionK2.outcomeSummary.percentGain}
+              </strong>
+            </p>
+          </div>
+          <Link
+            href="/evaluation#dpa-k2-archive"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition-colors hover:bg-sky-400"
+          >
+            <FileCheck2 className="h-4 w-4" aria-hidden="true" />
+            ดูฐานข้อมูลผลงาน คศ. 2
+          </Link>
+        </div>
       </section>
 
       {/* Courses Taught Table / Grid */}
