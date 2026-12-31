@@ -16,6 +16,7 @@ import {
 import { portfolioData } from "@/data/portfolioData";
 import { SafeImage } from "@/components/SafeImage";
 import { SectionHeader } from "@/components/SectionHeader";
+import { QrCodeCard } from "@/components/QrCodeCard";
 
 export default function ProfilePage() {
   const {
@@ -371,6 +372,11 @@ export default function ProfilePage() {
             <p className="mt-0.5">{profile.contact.address}</p>
           </div>
         </div>
+      </section>
+
+      {/* QR Code Share Card */}
+      <section className="mt-12">
+        <QrCodeCard />
       </section>
     </div>
   );

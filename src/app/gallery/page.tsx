@@ -81,6 +81,29 @@ export default function GalleryPage() {
     setActiveIndex((activeIndex + 1) % filteredPhotos.length);
   };
 
+  // Keyboard ArrowLeft / ArrowRight navigation inside open lightbox
+  useEffect(() => {
+    if (activeIndex === null || filteredPhotos.length <= 1) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setActiveIndex(
+          (prev) =>
+            prev === null
+              ? null
+              : (prev - 1 + filteredPhotos.length) % filteredPhotos.length
+        );
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setActiveIndex((prev) =>
+          prev === null ? null : (prev + 1) % filteredPhotos.length
+        );
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [activeIndex, filteredPhotos.length]);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       {/* Header */}

@@ -12,9 +12,34 @@ const notoSansThai = Noto_Sans_Thai({
   display: "swap",
 });
 
+const SITE_URL = "https://kru-ohn-academic-portfolio.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${portfolioData.profile.fullName} (${portfolioData.profile.nickname}) | Academic Portfolio & e-PA`,
-  description: `เว็บไซต์รวบรวมผลงานทางวิชาการ สื่อการสอน นวัตกรรม และเอกสารประเมิน วPA/SAR ของ${portfolioData.profile.fullName} ${portfolioData.profile.academicRank} ${portfolioData.profile.schoolName}`,
+  description: `เว็บไซต์รวบรวมผลงานทางวิชาการ สื่อการสอน นวัตกรรม เกียรติบัตร และเอกสารประเมิน วPA/SAR ของ${portfolioData.profile.fullName} ${portfolioData.profile.academicRank} ${portfolioData.profile.schoolName}`,
+  openGraph: {
+    type: "website",
+    locale: "th_TH",
+    url: SITE_URL,
+    siteName: `${portfolioData.profile.fullName} (${portfolioData.profile.nickname})`,
+    title: `${portfolioData.profile.fullName} (${portfolioData.profile.nickname}) | Academic Portfolio & e-PA`,
+    description: `${portfolioData.profile.academicRank} ${portfolioData.profile.subjectSpecialty} · ${portfolioData.profile.schoolShortName}`,
+    images: [
+      {
+        url: "/images/profile.jpg",
+        width: 1200,
+        height: 1500,
+        alt: `${portfolioData.profile.fullName} (${portfolioData.profile.nickname})`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${portfolioData.profile.fullName} (${portfolioData.profile.nickname}) | Academic Portfolio & e-PA`,
+    description: `${portfolioData.profile.academicRank} · ${portfolioData.profile.schoolShortName}`,
+    images: ["/images/profile.jpg"],
+  },
 };
 
 export default function RootLayout({

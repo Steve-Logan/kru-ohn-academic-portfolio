@@ -16,6 +16,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { portfolioData, type EvaluationDoc } from "@/data/portfolioData";
+import { QrCodeCard } from "@/components/QrCodeCard";
 
 function StatusBadge({ status }: { status: EvaluationDoc["status"] }) {
   if (status === "อนุมัติแล้ว") {
@@ -322,7 +323,7 @@ export default function EvaluationPage() {
           </a>
         </div>
 
-        {/* Quantitative T-score Summary */}
+        {/* Quantitative T-score Summary + Visual Comparison Bar Chart */}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <p className="text-xs font-bold text-slate-600">ก่อนเรียน (Average T-score)</p>
@@ -347,6 +348,44 @@ export default function EvaluationPage() {
             <p className="mt-1 text-3xl font-bold">
               {dpaSubmissionK2.outcomeSummary.percentGain}
             </p>
+          </div>
+        </div>
+
+        {/* Visual Bar Chart */}
+        <div
+          role="img"
+          aria-label={`กราฟเปรียบเทียบคะแนนเฉลี่ย T-score ก่อนเรียน ${dpaSubmissionK2.outcomeSummary.preTScore} และหลังเรียน ${dpaSubmissionK2.outcomeSummary.postTScore} เพิ่มขึ้น ${dpaSubmissionK2.outcomeSummary.percentGain}`}
+          className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
+            <span>แผนภูมิเปรียบเทียบคะแนนเฉลี่ย T-score (เต็ม 70 สำหรับการแสดงสัดส่วน)</span>
+            <span className="text-emerald-800">พัฒนาเพิ่มขึ้น {dpaSubmissionK2.outcomeSummary.diffTScore} ({dpaSubmissionK2.outcomeSummary.percentGain})</span>
+          </div>
+          <div className="mt-4 space-y-3">
+            <div>
+              <div className="mb-1 flex justify-between text-xs font-bold text-slate-700">
+                <span>ก่อนเรียน (Pre-test)</span>
+                <span>{dpaSubmissionK2.outcomeSummary.preTScore}</span>
+              </div>
+              <div className="h-5 w-full overflow-hidden rounded-full bg-slate-200">
+                <div
+                  className="h-full rounded-full bg-slate-600 transition-all"
+                  style={{ width: `${(Number(dpaSubmissionK2.outcomeSummary.preTScore) / 70) * 100}%` }}
+                />
+              </div>
+            </div>
+            <div>
+              <div className="mb-1 flex justify-between text-xs font-bold text-sky-900">
+                <span>หลังเรียน (Post-test)</span>
+                <span>{dpaSubmissionK2.outcomeSummary.postTScore}</span>
+              </div>
+              <div className="h-5 w-full overflow-hidden rounded-full bg-sky-100">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-sky-600 to-emerald-600 transition-all"
+                  style={{ width: `${(Number(dpaSubmissionK2.outcomeSummary.postTScore) / 70) * 100}%` }}
+                />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -403,6 +442,15 @@ export default function EvaluationPage() {
           })}
         </div>
       </section>
+
+      {/* QR Code Card for Binders & Presentations */}
+      <div className="mt-10">
+        <QrCodeCard
+          url="https://kru-ohn-academic-portfolio.vercel.app/evaluation"
+          title="QR Code หน้าประเมิน วPA / SAR (สำหรับคณะกรรมการ)"
+          description="ดาวน์โหลดภาพ QR Code ไปแปะบนปกเล่ม PA 1/2/3 หรือสไลด์นำเสนอ เพื่อให้คณะกรรมการสแกนเข้าดูเอกสารหลักฐานได้ทันที"
+        />
+      </div>
     </div>
   );
 }
