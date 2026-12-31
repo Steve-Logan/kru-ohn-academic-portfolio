@@ -39,7 +39,7 @@ export default function ProfilePage() {
               fallbackLabel={profile.initials}
               fallbackSublabel={profile.nickname}
               priority
-              className="h-full w-full"
+              className="h-full w-full object-[center_20%]"
             />
           </div>
         </div>

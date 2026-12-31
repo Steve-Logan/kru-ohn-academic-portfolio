@@ -88,7 +88,7 @@ export default function HomePage() {
                     fallbackLabel={profile.initials}
                     fallbackSublabel={`${profile.fullName} (${profile.nickname})`}
                     priority
-                    className="aspect-[4/5] w-full"
+                    className="aspect-[4/5] w-full object-[center_20%]"
                   />
                   <div className="border-t border-slate-200 bg-white px-5 py-3.5 text-center">
                     <p className="text-sm font-bold text-slate-900">
