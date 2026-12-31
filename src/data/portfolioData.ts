@@ -132,6 +132,27 @@ export interface EvaluationYearData {
   };
 }
 
+export type AwardCategory =
+  | "ทั้งหมด"
+  | "รางวัล/ผลประเมิน"
+  | "เกียรติบัตรการอบรม"
+  | "ผลงานทางวิชาการ"
+  | "ที่ปรึกษา/โครงงาน";
+
+export interface AwardItem {
+  id: string;
+  title: string;
+  category: Exclude<AwardCategory, "ทั้งหมด">;
+  issuer: string;
+  year: string;
+  dateLabel: string;
+  level?: string;
+  description: string;
+  driveUrl?: string;
+  highlight?: boolean;
+  isCustom?: boolean;
+}
+
 export type GalleryCategory =
   | "ทั้งหมด"
   | "การจัดการเรียนรู้"
@@ -206,6 +227,7 @@ export const portfolioData = {
     { href: "/teaching", label: "สื่อและแผนการสอน", shortLabel: "สื่อการสอน" },
     { href: "/innovations", label: "นวัตกรรม/วิจัย", shortLabel: "นวัตกรรม" },
     { href: "/evaluation", label: "ประเมิน วPA/SAR", shortLabel: "วPA/SAR" },
+    { href: "/awards", label: "เกียรติบัตร/รางวัล", shortLabel: "รางวัล" },
     { href: "/gallery", label: "ภาพกิจกรรม", shortLabel: "ภาพกิจกรรม" },
   ] satisfies NavLink[],
 
@@ -1090,6 +1112,96 @@ export const portfolioData = {
       },
     },
   ] satisfies EvaluationYearData[],
+
+  awards: [
+    {
+      id: "awd-01",
+      title: "ผลการประเมินการปฏิบัติงาน “ระดับดีเด่น” 4 รอบติดต่อกัน (รอบ 1/2566 – รอบ 2/2567)",
+      category: "รางวัล/ผลประเมิน",
+      issuer: "โรงเรียนเฉลิมพระเกียรติพระบาทสมเด็จพระเจ้าอยู่หัวภูมิพลอดุลยเดชฯ ทรงครองสิริราชสมบัติครบ ๕๐ ปี จังหวัดสกลนคร",
+      year: "2567",
+      dateLabel: "เม.ย. 2566 – ต.ค. 2567",
+      level: "ระดับสถานศึกษา",
+      description:
+        "ได้รับการยกย่องให้มีผลการประเมินการปฏิบัติราชการอยู่ในระดับดีเด่นต่อเนื่อง 4 รอบ ได้แก่ รอบที่ 1/2566 (12 เม.ย. 2566), รอบที่ 2/2566 (16 ต.ค. 2566), รอบที่ 1/2567 (11 เม.ย. 2567) และรอบที่ 2/2567 (9 ต.ค. 2567)",
+      driveUrl: "https://drive.google.com/file/d/1FwD1sVH618Oeknbgu2_yTWschxNbgaEz/view",
+      highlight: true,
+    },
+    {
+      id: "awd-02",
+      title: "เข้าร่วมการประชุมวิชาการเครือข่ายห้องเรียนพิเศษ SMTE ประจำปี 2569",
+      category: "เกียรติบัตรการอบรม",
+      issuer: "เครือข่ายห้องเรียนพิเศษ SMTE ภาคตะวันออกเฉียงเหนือตอนบน",
+      year: "2569",
+      dateLabel: "ส.ค. 2569",
+      level: "ระดับภูมิภาค",
+      description:
+        "เข้าร่วมการประชุมวิชาการและแลกเปลี่ยนเรียนรู้การพัฒนาหลักสูตร โครงงานวิทยาศาสตร์ และศักยภาพผู้เรียนในโครงการห้องเรียนพิเศษ SMTE ณ จังหวัดขอนแก่น",
+      driveUrl: "https://drive.google.com",
+      highlight: true,
+    },
+    {
+      id: "awd-03",
+      title: "การยื่นคำขอมีวิทยฐานะครูชำนาญการ (คศ. 2) ระบบ DPA (เกณฑ์ลดเวลาวุฒิ ป.โท 3 ปี)",
+      category: "รางวัล/ผลประเมิน",
+      issuer: "สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสกลนคร / ก.ค.ศ.",
+      year: "2567",
+      dateLabel: "24 ธ.ค. 2567",
+      level: "ระดับวิชาชีพ",
+      description:
+        "ส่งผลงานแผนการจัดการเรียนรู้ 5Es (เคมี 3 ว32223), วีดิทัศน์บันทึกการสอน 50 นาที และรายงานผลลัพธ์การเรียนรู้ (คะแนนเฉลี่ย T-score เพิ่มขึ้น +31.42%)",
+      driveUrl: "https://drive.google.com/drive/folders/1-peyTcww_9wKlsES6hfD6aOv0FUR87gC",
+    },
+    {
+      id: "awd-04",
+      title: "นำเสนอผลงานวิจัยระดับนานาชาติ (ASERA) เรื่องการเชื่อมโยงระดับแนวคิดทางเคมี",
+      category: "ผลงานทางวิชาการ",
+      issuer: "Australasian Science Education Research Association (ASERA) / มหาวิทยาลัยเกษตรศาสตร์",
+      year: "2562",
+      dateLabel: "พ.ศ. 2562",
+      level: "ระดับนานาชาติ",
+      description:
+        "วิทยานิพนธ์และบทความวิชาการเรื่อง “Crossing Levels of Representations in Solids, Liquids and Gases Through Context-Based Learning”",
+      driveUrl: "https://scholar.google.com/scholar?q=%22Crossing+Levels+of+Representations+in+Solids+Liquids+and+Gases%22",
+      highlight: true,
+    },
+    {
+      id: "awd-05",
+      title: "ครูที่ปรึกษาโครงงานและผู้ร่วมนำเสนอเวที Inno-Research Symposium 2026",
+      category: "ที่ปรึกษา/โครงงาน",
+      issuer: "โรงเรียนเฉลิมพระเกียรติฯ สกลนคร และเครือข่ายวิชาการ",
+      year: "2569",
+      dateLabel: "พ.ศ. 2569",
+      level: "ระดับเครือข่าย",
+      description:
+        "นิเทศ ให้คำปรึกษาการออกแบบการทดลอง วิเคราะห์ข้อมูล และนำนักเรียนนำเสนอผลงานโครงงานวิจัยแบบโปสเตอร์",
+      driveUrl: "https://drive.google.com",
+    },
+    {
+      id: "awd-06",
+      title: "วิทยากร / ผู้ร่วมจัดอบรม “การสร้างนวัตกรรมด้วยกระบวนการวิจัยของนักเรียน”",
+      category: "เกียรติบัตรการอบรม",
+      issuer: "โรงเรียนเฉลิมพระเกียรติฯ สกลนคร",
+      year: "2569",
+      dateLabel: "ก.ค. 2569",
+      level: "ระดับสถานศึกษา",
+      description:
+        "ส่งเสริมทักษะกระบวนการวิจัย การตั้งปัญหา และพัฒนาโครงงานนวัตกรรมสำหรับนักเรียนประจำปีการศึกษา 2569",
+      driveUrl: "https://drive.google.com",
+    },
+    {
+      id: "awd-07",
+      title: "โครงงานวิจัยระดับปริญญาตรี Senior Project (ระดับคะแนน A)",
+      category: "ผลงานทางวิชาการ",
+      issuer: "ภาควิชาเคมี คณะวิทยาศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย",
+      year: "2558",
+      dateLabel: "พ.ศ. 2558",
+      level: "ระดับอุดมศึกษา",
+      description:
+        "งานวิจัยเรื่อง “การตรวจหาปริมาณกลูโคสในปัสสาวะด้วยแถบกระดาษทดสอบเปลี่ยนสี” (ร่วมกับ วศิษฐ์พล สินธุผล)",
+      driveUrl: "https://scholar.google.com/scholar?q=%22%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AB%E0%B8%B2%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%B2%E0%B8%93%E0%B8%81%E0%B8%A5%E0%B8%B9%E0%B9%82%E0%B8%84%E0%B8%AA%E0%B9%83%E0%B8%99%E0%B8%9B%E0%B8%B1%E0%B8%AA%E0%B8%AA%E0%B8%B2%E0%B8%A7%E0%B8%B0%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B9%81%E0%B8%96%E0%B8%9A%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A9%E0%B8%97%E0%B8%94%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%99%E0%B8%AA%E0%B8%B5%22",
+    },
+  ] satisfies AwardItem[],
 
   gallery: [
     {
