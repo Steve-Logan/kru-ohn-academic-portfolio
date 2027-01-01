@@ -97,6 +97,15 @@ export interface TeachingResource {
   localFileSize?: string;
 }
 
+export interface WebAppTool {
+  id: string;
+  name: string;
+  shortTag: string;
+  description: string;
+  url: string;
+  icon: "certificate" | "file" | "exam" | "sparkles";
+}
+
 export interface InnovationItem {
   id: string;
   title: string;
@@ -588,6 +597,36 @@ export const portfolioData = {
       driveUrl: "/resources/video-guide-redox.html",
     },
   ] satisfies TeachingResource[],
+
+  webApps: [
+    {
+      id: "app-cert-reader",
+      name: "ระบบอ่านเกียรติบัตร",
+      shortTag: "Google Apps Script",
+      description:
+        "เครื่องมืออ่านและจัดการข้อมูลจากเกียรติบัตรอัตโนมัติ ช่วยลดเวลาจัดทำทะเบียนและเอกสารประเมิน",
+      url: "https://script.google.com/macros/s/AKfycbywfQVg7lkm9awONvxMqELVZnT88boyctJzXfukRbn6pmxYawj1Sv6EYZ-q2ewsMzG7/exec",
+      icon: "certificate",
+    },
+    {
+      id: "app-dockit",
+      name: "เครื่องมือจัดการเอกสาร (DocKit)",
+      shortTag: "Web App · Vercel",
+      description:
+        "ชุดเครื่องมือจัดการและเตรียมเอกสารดิจิทัลออนไลน์ สำหรับงานสอน งานวิชาการ และแฟ้มประเมิน",
+      url: "https://dockit-document-toolkit.vercel.app",
+      icon: "file",
+    },
+    {
+      id: "app-exam-builder",
+      name: "ระบบทำข้อสอบ (Thai Exam Builder)",
+      shortTag: "Web App · Vercel",
+      description:
+        "เครื่องมือช่วยออกแบบและจัดทำข้อสอบภาษาไทยสำหรับคุณครู สะดวกรวดเร็วและพร้อมใช้งานจริง",
+      url: "https://thai-exam-builder-5ttp.vercel.app",
+      icon: "exam",
+    },
+  ] satisfies WebAppTool[],
 
   innovations: [
     {

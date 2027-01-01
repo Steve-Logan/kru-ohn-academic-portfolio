@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { portfolioData, type InnovationItem } from "@/data/portfolioData";
+import { WebAppsSection } from "@/components/WebAppsSection";
 
 type InnovationFilter = "ทั้งหมด" | InnovationItem["category"];
 
@@ -66,6 +67,11 @@ export default function InnovationsPage() {
           รวบรวมผลงานการพัฒนาเว็บแอปพลิเคชัน เครื่องมือปัญญาประดิษฐ์ (AI) สำหรับการสอนเคมี
           งานวิจัยปฏิบัติการในชั้นเรียน (CAR) และการเป็นที่ปรึกษาโครงงานวิทยาศาสตร์ของนักเรียน
         </p>
+      </div>
+
+      {/* Live Web App Tools Hub */}
+      <div className="mt-8">
+        <WebAppsSection compact />
       </div>
 
       {/* Category Filter */}

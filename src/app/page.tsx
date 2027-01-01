@@ -12,6 +12,7 @@ import {
 import { portfolioData } from "@/data/portfolioData";
 import { SafeImage } from "@/components/SafeImage";
 import { SectionHeader } from "@/components/SectionHeader";
+import { WebAppsSection } from "@/components/WebAppsSection";
 
 const iconMap = {
   book: BookOpen,
@@ -136,6 +137,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Web App Tools Hub Bar */}
+      <WebAppsSection />
 
       {/* Featured Innovations Preview */}
       <section className="py-14 sm:py-16">
