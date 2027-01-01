@@ -97,13 +97,31 @@ export interface TeachingResource {
   localFileSize?: string;
 }
 
+export type WebAppCategory =
+  | "การสอน/ข้อสอบ"
+  | "งานวิชาการ/หลักสูตร"
+  | "เครื่องมือครู";
+
 export interface WebAppTool {
   id: string;
   name: string;
   shortTag: string;
+  category: WebAppCategory;
   description: string;
   url: string;
-  icon: "certificate" | "file" | "exam" | "sparkles";
+  icon:
+    | "certificate"
+    | "file"
+    | "exam"
+    | "chemistry"
+    | "timetable"
+    | "survey"
+    | "iqa"
+    | "smte"
+    | "school"
+    | "curriculum"
+    | "academic"
+    | "sparkles";
 }
 
 export interface InnovationItem {
@@ -600,9 +618,40 @@ export const portfolioData = {
 
   webApps: [
     {
+      id: "app-chem-classroom",
+      name: "ห้องเรียนเคมีครูอ้น",
+      shortTag: "Web App · Vercel",
+      category: "การสอน/ข้อสอบ",
+      description:
+        "แพลตฟอร์มห้องเรียนออนไลน์รายวิชาเคมี รวมบทเรียน สื่อการสอน และกิจกรรมสำหรับนักเรียน",
+      url: "https://kru-ohn-chemistry-classroom.vercel.app",
+      icon: "chemistry",
+    },
+    {
+      id: "app-exam-builder",
+      name: "ระบบทำข้อสอบ (Thai Exam Builder)",
+      shortTag: "Web App · Vercel",
+      category: "การสอน/ข้อสอบ",
+      description:
+        "เครื่องมือช่วยออกแบบและจัดทำข้อสอบภาษาไทยสำหรับคุณครู สะดวกรวดเร็วและพร้อมใช้งานจริง",
+      url: "https://thai-exam-builder-5ttp.vercel.app",
+      icon: "exam",
+    },
+    {
+      id: "app-exam-survey",
+      name: "ระบบจัดสอบและแบบสำรวจออนไลน์",
+      shortTag: "Web App · Vercel",
+      category: "การสอน/ข้อสอบ",
+      description:
+        "พอร์ทัลกลางสำหรับจัดสอบออนไลน์และเก็บข้อมูลแบบสำรวจความพึงพอใจของผู้เรียน",
+      url: "https://school-exam-survey-portal.vercel.app/",
+      icon: "survey",
+    },
+    {
       id: "app-cert-reader",
       name: "ระบบอ่านเกียรติบัตร",
       shortTag: "Google Apps Script",
+      category: "เครื่องมือครู",
       description:
         "เครื่องมืออ่านและจัดการข้อมูลจากเกียรติบัตรอัตโนมัติ ช่วยลดเวลาจัดทำทะเบียนและเอกสารประเมิน",
       url: "https://script.google.com/macros/s/AKfycbywfQVg7lkm9awONvxMqELVZnT88boyctJzXfukRbn6pmxYawj1Sv6EYZ-q2ewsMzG7/exec",
@@ -612,19 +661,71 @@ export const portfolioData = {
       id: "app-dockit",
       name: "เครื่องมือจัดการเอกสาร (DocKit)",
       shortTag: "Web App · Vercel",
+      category: "เครื่องมือครู",
       description:
         "ชุดเครื่องมือจัดการและเตรียมเอกสารดิจิทัลออนไลน์ สำหรับงานสอน งานวิชาการ และแฟ้มประเมิน",
       url: "https://dockit-document-toolkit.vercel.app",
       icon: "file",
     },
     {
-      id: "app-exam-builder",
-      name: "ระบบทำข้อสอบ (Thai Exam Builder)",
+      id: "app-timetable",
+      name: "โปรแกรมจัดตารางสอน",
       shortTag: "Web App · Vercel",
+      category: "เครื่องมือครู",
       description:
-        "เครื่องมือช่วยออกแบบและจัดทำข้อสอบภาษาไทยสำหรับคุณครู สะดวกรวดเร็วและพร้อมใช้งานจริง",
-      url: "https://thai-exam-builder-5ttp.vercel.app",
-      icon: "exam",
+        "OhnDIY Timetable — เครื่องมือช่วยวางแผนและจัดตารางสอนสำหรับครูและงานบริหารวิชาการ",
+      url: "https://ohndiy-timetable.vercel.app",
+      icon: "timetable",
+    },
+    {
+      id: "app-academic-portal",
+      name: "ระบบพัฒนากลุ่มบริหารวิชาการ",
+      shortTag: "Web App · Vercel",
+      category: "งานวิชาการ/หลักสูตร",
+      description:
+        "พอร์ทัลรวมระบบงานและการพัฒนาคุณภาพของกลุ่มบริหารวิชาการ โรงเรียนเฉลิมพระเกียรติฯ สกลนคร",
+      url: "https://cpsn-academic-portal.vercel.app",
+      icon: "academic",
+    },
+    {
+      id: "app-curriculum",
+      name: "ระบบพัฒนาหลักสูตรสถานศึกษา",
+      shortTag: "GitHub Pages",
+      category: "งานวิชาการ/หลักสูตร",
+      description:
+        "ระบบเผยแพร่และพัฒนาหลักสูตรสถานศึกษา โรงเรียนเฉลิมพระเกียรติฯ สกลนคร ปีการศึกษา 2569",
+      url: "https://steve-logan.github.io/cpsn-curriculum-2569/",
+      icon: "curriculum",
+    },
+    {
+      id: "app-iqa",
+      name: "ระบบส่งเอกสาร IQA",
+      shortTag: "Google Apps Script",
+      category: "งานวิชาการ/หลักสูตร",
+      description:
+        "ระบบรวบรวมและส่งเอกสารหลักฐานประกอบการประกันคุณภาพภายในสถานศึกษา (IQA)",
+      url: "https://script.google.com/d/1sXzAE1mJbG5ev5RtZxk_eSZOdJI3dHut2W30yGFRPaCum1aIS9qj5SWF/edit",
+      icon: "iqa",
+    },
+    {
+      id: "app-smte",
+      name: "ระบบรวมงานห้องเรียนพิเศษ SMTE",
+      shortTag: "Web App · Vercel",
+      category: "งานวิชาการ/หลักสูตร",
+      description:
+        "ศูนย์รวมผลงาน กิจกรรม และข้อมูลโครงการห้องเรียนพิเศษวิทยาศาสตร์ คณิตศาสตร์ เทคโนโลยี และสิ่งแวดล้อม",
+      url: "https://smte-cpsn-showcase.vercel.app",
+      icon: "smte",
+    },
+    {
+      id: "app-kanchana",
+      name: "ระบบรวมงานกลุ่มโรงเรียนกาญจนาภิเษกวิทยาลัย",
+      shortTag: "GitHub Pages",
+      category: "งานวิชาการ/หลักสูตร",
+      description:
+        "ฐานข้อมูลและสรุปผลการดำเนินงานย้อนหลัง 3 ปี กลุ่มโรงเรียนกาญจนาภิเษกวิทยาลัยและโรงเรียนเฉลิมพระเกียรติฯ",
+      url: "https://steve-logan.github.io/kanchana-sakon-3years",
+      icon: "school",
     },
   ] satisfies WebAppTool[],
 
