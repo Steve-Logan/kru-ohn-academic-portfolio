@@ -568,7 +568,7 @@ export default function AwardsPage() {
             return (
               <article
                 key={item.id}
-                className="group flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
+                className="scroll-reveal group flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <span

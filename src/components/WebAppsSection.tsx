@@ -81,7 +81,7 @@ export function WebAppsSection({ compact = false }: WebAppsSectionProps) {
       className={
         compact
           ? "rounded-2xl border border-slate-200 bg-slate-900 p-6 text-white shadow-sm sm:p-7"
-          : "border-y border-slate-200 bg-slate-900 py-12 text-white sm:py-14"
+          : "deferred-section border-y border-slate-200 bg-slate-900 py-12 text-white sm:py-14"
       }
     >
       <div className={compact ? "" : "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"}>

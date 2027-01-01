@@ -142,7 +142,7 @@ export default function HomePage() {
       <WebAppsSection />
 
       {/* Featured Innovations Preview */}
-      <section className="py-14 sm:py-16">
+      <section className="deferred-section py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Featured Innovations"
@@ -156,7 +156,7 @@ export default function HomePage() {
             {featuredInnovations.map((item) => (
               <article
                 key={item.id}
-                className="group flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md"
+                className="scroll-reveal group flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">
@@ -193,7 +193,7 @@ export default function HomePage() {
       </section>
 
       {/* Latest Activities Preview */}
-      <section className="border-t border-slate-200 bg-white py-14 sm:py-16">
+      <section className="deferred-section border-t border-slate-200 bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Latest Activities"
@@ -208,7 +208,7 @@ export default function HomePage() {
               <Link
                 key={photo.id}
                 href="/gallery"
-                className="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-xs transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                className="scroll-reveal group overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-xs transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
               >
                 <div className="aspect-[16/10] overflow-hidden border-b border-slate-200">
                   <SafeImage

@@ -60,3 +60,62 @@ dialog::backdrop {
   inset: auto 0 0;
   border-block-end: 3px solid #0284c7;
 }
+
+/* 1. Cross-Document View Transitions (respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: 180ms ease-out both mwg-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 220ms ease-out both mwg-fade-in;
+  }
+
+  @keyframes mwg-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mwg-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* 2. Defer rendering for heavy below-the-fold sections only */
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 480px;
+}
+
+/* 3. Progressive Scroll-Entry Reveal Effect (compositor-only, respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes mwg-reveal-entry {
+      entry 0% {
+        opacity: 0;
+        translate: 0 24px;
+      }
+      entry 100%,
+      exit 0% {
+        opacity: 1;
+        translate: 0 0;
+      }
+      exit 100% {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .scroll-reveal {
+      animation: mwg-reveal-entry auto linear both;
+      animation-timeline: view(block);
+    }
+  }
+}

@@ -288,7 +288,7 @@ export default function EvaluationPage() {
       <section
         id="dpa-k2-archive"
         aria-labelledby="dpa-k2-heading"
-        className="mt-16 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+        className="deferred-section scroll-reveal mt-16 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
       >
         <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 lg:flex-row lg:items-start lg:justify-between">
           <div>

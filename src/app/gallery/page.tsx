@@ -156,7 +156,7 @@ export default function GalleryPage() {
             key={photo.id}
             type="button"
             onClick={() => setActiveIndex(index)}
-            className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            className="scroll-reveal group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-200">
               <SafeImage
