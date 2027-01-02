@@ -11,6 +11,7 @@ import {
   FileCog,
   FileUp,
   FlaskConical,
+  Gamepad2,
   GraduationCap,
   Landmark,
   LayoutGrid,
@@ -35,6 +36,7 @@ const iconMap: Record<WebAppTool["icon"], typeof Award> = {
   school: Landmark,
   curriculum: BookOpenCheck,
   academic: Building2,
+  gamepad: Gamepad2,
   sparkles: Sparkles,
 };
 
@@ -50,6 +52,7 @@ const accentMap: Record<WebAppTool["icon"], string> = {
   school: "bg-rose-50 text-rose-800 border-rose-200",
   curriculum: "bg-lime-50 text-lime-800 border-lime-200",
   academic: "bg-indigo-50 text-indigo-800 border-indigo-200",
+  gamepad: "bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200",
   sparkles: "bg-slate-100 text-slate-800 border-slate-200",
 };
 

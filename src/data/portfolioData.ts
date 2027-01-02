@@ -121,6 +121,7 @@ export interface WebAppTool {
     | "school"
     | "curriculum"
     | "academic"
+    | "gamepad"
     | "sparkles";
 }
 
@@ -646,6 +647,16 @@ export const portfolioData = {
         "พอร์ทัลกลางสำหรับจัดสอบออนไลน์และเก็บข้อมูลแบบสำรวจความพึงพอใจของผู้เรียน",
       url: "https://school-exam-survey-portal.vercel.app/",
       icon: "survey",
+    },
+    {
+      id: "app-classroom-games",
+      name: "ระบบเกมจัดการห้องเรียน",
+      shortTag: "Web App · Vercel",
+      category: "การสอน/ข้อสอบ",
+      description:
+        "Classroom Management Toolkit — ชุดเกมและเครื่องมือจัดการชั้นเรียนเชิงรุก ช่วยกระตุ้นการมีส่วนร่วมของนักเรียน",
+      url: "https://classroom-management-toolkit.vercel.app/",
+      icon: "gamepad",
     },
     {
       id: "app-cert-reader",
